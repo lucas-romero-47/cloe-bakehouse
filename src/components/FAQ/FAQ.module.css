@@ -1,0 +1,125 @@
+.faq {
+  background: var(--roast);
+  padding: var(--section-v) 0;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+/* ── Header ─────────────────────────────────────── */
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.label {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4vw, 48px);
+  font-weight: 800;
+  color: var(--text-light);
+  line-height: 1;
+}
+
+/* ── List ────────────────────────────────────────── */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Item ────────────────────────────────────────── */
+.item {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  transition: border-color var(--transition);
+}
+
+.item:last-child {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.item[data-open] {
+  border-top-color: rgba(210, 176, 125, 0.35);
+}
+
+/* ── Question button ─────────────────────────────── */
+.question {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  padding: 28px 0;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: clamp(15px, 1.6vw, 18px);
+  font-weight: 500;
+  color: var(--text-light);
+  line-height: 1.4;
+  transition: color var(--transition);
+}
+
+.question:hover {
+  color: var(--text-light);
+}
+
+.item[data-open] .question {
+  color: var(--text-light);
+}
+
+/* ── Chevron ─────────────────────────────────────── */
+.chevron {
+  flex-shrink: 0;
+  color: var(--text-light);
+  opacity: 0.6;
+  transition: transform 280ms ease, opacity var(--transition);
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+  opacity: 1;
+}
+
+/* ── Answer ──────────────────────────────────────── */
+.answer {
+  margin: 0;
+  padding: 0 0 28px;
+  overflow: hidden;
+}
+
+.answer p {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.75;
+  color: var(--text-light);
+  max-width: 680px;
+}
+
+/* ── Responsive ──────────────────────────────────── */
+@media (max-width: 600px) {
+  .question {
+    padding: 22px 0;
+    font-size: 15px;
+  }
+
+  .answer {
+    padding-bottom: 20px;
+  }
+}
